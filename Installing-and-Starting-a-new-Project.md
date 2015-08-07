@@ -24,5 +24,11 @@ I highly recommend that you install Faker separate from your project.
 
 ### Bootstrap a new project.
 
-From inside your project create a new directory to contain folders that faker will use.
+From inside your project create a new directory to contain fakers project folders.
 
+````bash
+mkdir faker
+~/lib/faker/bin/faker.php faker:init
+```
+
+You are now ready to start a faker project, please continue onto Basics of Faker Project
