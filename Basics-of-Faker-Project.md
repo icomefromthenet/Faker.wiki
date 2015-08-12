@@ -40,7 +40,6 @@ skelton/
 
 **Extension** - This where add new Doctrine ColumnsTypes, Formatters, CustomTypes , Locales and Seed Classes.
 
-
 ## Where does the generated content go?
 As the generator executes the content are placed into files under the **dump** folder using the file name settings at the time with each run overwriting the earlier.
 
@@ -61,7 +60,9 @@ Adding CustomTypes and Formatters should be added to the faker sub folder and mu
 
 Seed classes must be added to seed sub folder, they are not registered with any factories.
 
+> Classes must use the Faker\Extension namespace.
 
+A new Seed could have
 
 ## Running your first project.
 
