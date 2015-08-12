@@ -67,8 +67,34 @@ Seed classes must be added to seed sub folder, they are not registered with any 
 
 1. Step 1. Install from composer or install from git repo.
 2. Create a project directory in your application e.g 'faker'.
-3. Execute the ```bash ../vendor/bin/faker.php faker:init ``` 
+3. Execute the ```../vendor/bin/faker.php faker:init ``` 
 4. Create a schema file or copy one of the examples.
-5. Execute the genreate command ```bash ../vendor/bin/faker.php faker:generate examples/basic_no_conn.php```
+5. Execute the generate command ```../vendor/bin/faker.php faker:generate examples/basic_no_conn.php```
 
 ## Setup Database Configurations.
+
+To Added a new database you can use the CLI wizard or add another connection to and existing database connection config file found under config/default.php.
+
+Faker Supports many database conncetions it uses Doctrine DBAL to provide connection controls. The required config params for each platform can be found at [DBAL Docs Page](http://doctrine-dbal.readthedocs.org/en/latest/reference/configuration.html).
+
+To Add MYSQL connection using the cli wizard execute the following command.
+
+``../vendor/bin/faker.php faker:configure```
+
+You will be asked question like the following
+```
+Which Database does this belong? [mysql|mssql|oracle|posgsql]: mysql
+What is the Database schema name? : sakila
+What is the Database user name? : root
+etc ....
+```
+
+Every connection needs a **unique connection name** this name is used to map a connection to a Datasource. Faker can also write generated SQL directly to database using connections references by this name.
+
+If this is your first connection the file config/default.php will be written with this database config. If you run this command again another name connection is added. 
+
+> The wizard may not always ask for every required connection param, You may need to modify the config file to add them.
+
+## Analyse A Database Schema
+
+
