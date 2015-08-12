@@ -31,11 +31,18 @@ skelton/
 
 **Config Folder**- This where database configs are stored.
 
-**Dump** - This folder where the generated sql files are placed.
+**Dump** - This where the generated sql files are placed.
 
-**Template** - Custom Folder for twig templates, the two provides formatters use the templates under this folder for example sql formatter looks the the platform and under that platform  a header and footer template.
+**Template** - Custom Folder for twig templates, for example the SQLFormatter use looks the the platform and under that platform a header and footer template. You add custom templates here.
 
 **Sources** - Where the schema files you write are placed.
 
-**Extension** - This where add new doctrine columns, formatters, custom types , locales and Seed Classes.
+**Extension** - This where add new Doctrine ColumnsTypes, Formatters, CustomTypes , Locales and Seed Classes.
+
+
+## Where does the generated content go?
+As the generator executes the content are placed into files under the **dump** folder using the file name settings at the time with each run overwriting the earlier.
+
+## Where place schema files?
+Schema files should be added to under the **source** folder. If your using XMLEngine then the schema file need to be and XML file. If your using the FluenttInterface or EntityEngine the file with need a PHP extension.
 
