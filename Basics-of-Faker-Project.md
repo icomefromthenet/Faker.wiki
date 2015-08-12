@@ -44,27 +44,29 @@ skelton/
 As the generator executes the content are placed into files under the **dump** folder using the file name settings at the time with each run overwriting the earlier.
 
 ## Where place schema files?
-Schema files should be added to under the **source** folder. If your using XMLEngine then the schema file need to be and XML file. If your using the FluentInterface or EntityEngine the file with need a PHP extension.
+Schema files should be added to under the **source** folder. If your using XMLEngine then the schema file needs to be and XML file. If your using the FluentInterface or EntityEngine the file will need a PHP extension. Quickest way to start is to copy one of the example schemas. 
 
 ## How to add extensions and seed classes 
 Custom PHP Code is added under the **extension** folder.
 
 > All file names must be in lowercase. Though class Names can use CamalCase.
 
-Adding new doctrine ColumnTypes and Plaforms should be placed under the doctrine sub folder, these new
+New Doctrine ColumnTypes and Platforms should be placed under the doctrine sub folder and these new
 classes must be registered with relevant factories under bootstrap.php.
 
-Adding new Locales should be added to the locale folder and must be registered with relevant factories under bootstrap.php.
+New Locales are to be added to the locale folder and these new classes must be registered with relevant factories under bootstrap.php.
 
-Adding CustomTypes and Formatters should be added to the faker sub folder and must be registered with relevant factories under bootstrap.php.
+New CustomTypes and Formatters are added to the faker folder and must be registered with relevant factories under bootstrap.php.
 
-Seed classes must be added to seed sub folder, they are not registered with any factories.
+Seed classes must be added to seed sub folder, they are not registered with any factories. Fakers autoloader is used to require these files.
 
 > Classes must use the Faker\Extension namespace.
 
-A new Seed could have
 
 ## Running your first project.
 
+1. Step 1. Install from composer or install from git repo.
+2. Create a project directory in your application e.g 'faker'.
+3. Execute the ```bash ../vendor/bin/faker.php faker:init ``` 
 
 ## Setup Database Configurations.
