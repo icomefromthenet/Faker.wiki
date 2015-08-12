@@ -14,6 +14,7 @@ skelton/
 │   │   ├── formatter
 │   │   └── type
 │   └── locale
+|   |__ seed
 ├── sources
 └── template
     ├── custom
@@ -44,9 +45,22 @@ skelton/
 As the generator executes the content are placed into files under the **dump** folder using the file name settings at the time with each run overwriting the earlier.
 
 ## Where place schema files?
-Schema files should be added to under the **source** folder. If your using XMLEngine then the schema file need to be and XML file. If your using the FluenttInterface or EntityEngine the file with need a PHP extension.
+Schema files should be added to under the **source** folder. If your using XMLEngine then the schema file need to be and XML file. If your using the FluentInterface or EntityEngine the file with need a PHP extension.
 
 ## How to add extensions and seed classes 
+Custom PHP Code is added under the **extension** folder.
+
+> All file names must be in lowercase. Though class Names can use CamalCase.
+
+Adding new doctrine ColumnTypes and Plaforms should be placed under the doctrine sub folder, these new
+classes must be registered with relevant factories under bootstrap.php.
+
+Adding new Locales should be added to the locale folder and must be registered with relevant factories under bootstrap.php.
+
+Adding CustomTypes and Formatters should be added to the faker sub folder and must be registered with relevant factories under bootstrap.php.
+
+Seed classes must be added to seed sub folder, they are not registered with any factories.
+
 
 
 ## Running your first project.
