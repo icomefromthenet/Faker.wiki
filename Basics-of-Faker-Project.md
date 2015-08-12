@@ -78,8 +78,9 @@ To Added a new database you can use the CLI wizard or add another connection to 
 Faker Supports many database conncetions it uses Doctrine DBAL to provide connection controls. The required config params for each platform can be found at [DBAL Docs Page](http://doctrine-dbal.readthedocs.org/en/latest/reference/configuration.html).
 
 To Add MYSQL connection using the cli wizard execute the following command.
-
-``../vendor/bin/faker.php faker:configure```
+```
+../vendor/bin/faker.php faker:configure
+```
 
 You will be asked question like the following
 ```
