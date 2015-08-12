@@ -102,21 +102,23 @@ Open the bootstrap file under project/extension/bootstrap.php and scroll down to
 Random
 
 
-## Engines XML,PHP,Entity,Seed
-
 ## Database connections
 
-## Writers
+## Writers (Formatters)
 
 ## Datasources
 
 ## DataTypes
 
-## Generate and Build events
+## Distributions
+
+## Engines XML,PHP,Entity,Seed
+
+## Generator Composite
+
+## Builder Build events
 
 ## Seed Classes
-
-## Distributions
 
 ## Writing your own Datatypes
 
