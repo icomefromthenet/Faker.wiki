@@ -96,7 +96,11 @@ Open the bootstrap file under project/extension/bootstrap.php and scroll down to
 */ 
 ```
 
+
 ## Random Generators
+
+Random
+
 
 ## Engines XML,PHP,Entity,Seed
 
