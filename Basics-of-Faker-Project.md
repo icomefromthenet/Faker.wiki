@@ -96,5 +96,11 @@ If this is your first connection the file config/default.php will be written wit
 > The wizard may not always ask for every required connection param, You may need to modify the config file to add them.
 
 ## Analyse A Database Schema
+This command will build a simple XML schema file from existing database. I wrote this command when I still believed XML was the best way to describe a schema but I have since changed direction preferring SeedClass and FluentEngine. 
+
+```
+ ./vendor/bin/faker.php faker:analyse 
+```
+This command will output a file called schema.xml to the sources directory. This schema will have all tables in the database listed as well as a default writer setup ready to use. The alphanumeric filler type will be applied to each column (alpahnumeric).
 
 
