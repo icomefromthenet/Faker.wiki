@@ -46,3 +46,10 @@ As the generator executes the content are placed into files under the **dump** f
 ## Where place schema files?
 Schema files should be added to under the **source** folder. If your using XMLEngine then the schema file need to be and XML file. If your using the FluenttInterface or EntityEngine the file with need a PHP extension.
 
+## How to add extensions and seed classes 
+
+
+## Running your first project.
+
+
+## Setup Database Configurations.
