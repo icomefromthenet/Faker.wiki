@@ -68,5 +68,7 @@ Seed classes must be added to seed sub folder, they are not registered with any 
 1. Step 1. Install from composer or install from git repo.
 2. Create a project directory in your application e.g 'faker'.
 3. Execute the ```bash ../vendor/bin/faker.php faker:init ``` 
+4. Create a schema file or copy one of the examples.
+5. Execute the genreate command ```bash ../vendor/bin/faker.php faker:generate examples/basic_no_conn.php```
 
 ## Setup Database Configurations.
