@@ -114,18 +114,31 @@ Fast but has bad spread of random values, but will accept a seed.
 ```xml
 <column name="a_column" generatorSeed="100" randomGenerator="simple" />
 ```
+```php
+$oRandomGenerator = $oProject->getRandomGeneratorFactory()->create('simple',100);
+$oTableBuilder->defaultRandom($oRandomGenerator);
+```
+
 **2. SrandRandom**
 If you don't care and want to use php random it will accept a seed but if Soushin is installed it won't matter.
 ```xml
 <column name="a_column" generatorSeed="100" randomGenerator="srand" />
 ```
+```php
+$oRandomGenerator = $oProject->getRandomGeneratorFactory()->create('srand',100);
+$oTableBuilder->defaultRandom($oRandomGenerator);
+```
+
 **3. MersenneRandom**
 Will accept a seed and good spread of random values and not affected by Soushin Extension
 
 ```xml
 <column name="a_column" generatorSeed="100" randomGenerator="mersenne" />
 ```
-
+```php
+$oRandomGenerator = $oProject->getRandomGeneratorFactory()->create('mersenne',100);
+$oTableBuilder->defaultRandom($oRandomGenerator);
+```
 
 ## Database connections
 
