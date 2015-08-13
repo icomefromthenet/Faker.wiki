@@ -99,7 +99,32 @@ Open the bootstrap file under project/extension/bootstrap.php and scroll down to
 
 ## Random Generators
 
-Random
+A generator makes pseudo-random numbers PHP includes 2 pseudo-random number generators ```rand()``` and ```mt_rand()```. Faker allows multiple generators to be included inside a schema. A default can be set on schema , table and column each datatype can have their own generator too.
+
+Pseudo-random random number generators are **seeded** with an initial value by running two generators that use the same algorithm with the same seed will will identical values hence pseudo-random. 
+
+If you modify a schema and are careful and keep same seed values your tests are less likely to break.
+
+I found that when the Soushin security extension is installed (many repo installs it comes by default) the generators seeded by the extension and can not be changed. I have included a replacement that implements the Mersenne Twiseter algorithm and recommend its use if Soushin is installed
+
+I have include 3 Generators that can be used
+
+**1. SimpleRandom**
+Fast but has bad spread of random values, but will accept a seed.
+```xml
+<column name="a_column" generatorSeed="100" randomGenerator="simple" />
+```
+**2. SrandRandom**
+If you don't care and want to use php random it will accept a seed but if Soushin is installed it won't matter.
+```xml
+<column name="a_column" generatorSeed="100" randomGenerator="srand" />
+```
+**3. MersenneRandom**
+Will accept a seed and good spread of random values and not affected by Soushin Extension
+
+```xml
+<column name="a_column" generatorSeed="100" randomGenerator="mersenne" />
+```
 
 
 ## Database connections
