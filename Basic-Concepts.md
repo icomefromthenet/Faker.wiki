@@ -219,6 +219,14 @@ To avoid oversised sql files this formtter will generate x number of statements 
 
 To generate the entire schema in a single file enable the `singleFileMode` option, this is used in PHPUnitFormatter. 
 
+Using the XMLEngine the above options can be specified like:
+
+```xml
+<writer platform="mysql" format="sql" singleFileMode="true" maxLines="500" splitOnTable="false" outFileFormat="{prefix}_{body}_{suffix}.{ext}" outEncoding="utf-8" />
+````
+
+Using the  FluentEngine A formatter can be created like:
+
 ### PHPUnitFormatter.
  
 
