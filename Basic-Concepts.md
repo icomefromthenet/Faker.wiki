@@ -166,7 +166,52 @@ Each connection requires a unique name in the above the 'connectionName' is DEVD
 To create the config file you can run the ```faker:config``` command.
 
 ## Writers (Formatters)
+Writters lisen to content created by the generator and will push to ouput database or write a output file in the chosen format.
 
+Faker currently has two built in Writers. 
+
+1. SQLFormatter 
+2. PHPUnitFormatter.
+
+### SQLFormatter
+This formatter can write output to a series of files in SQL format to write each statement to a database defined in your config file.
+
+Using the FluientEngine the formatter supports the following options.
+
+```php
+
+public function writeToDatabase($connName);
+public function singleFileMode();
+public function maxLines($lines);
+public function splitOnNewTable($yes = true);
+public function outputEncoding($method);
+public function outFileFormat($format);
+public function usePlatform($name);
+
+```
+
+If `writeToDatase` is set the formatter will write the sql statement to the database specified. The $connName is the value given to the 'connectionName' param in the config.php file. If you use this option you should ensure that the value given to  `usePlatform` matches the target database.
+
+The value given to usePlatform is the short name of the platform registred with the  PlatformFactory.
+Current mapped platforms include.
+
+```php
+array(
+   'db2'           => 'Doctrine\\DBAL\\Platforms\\DB2Platform',
+   'mysql'         => 'Doctrine\\DBAL\\Platforms\\MySqlPlatform',
+   'oracle'        => 'Doctrine\\DBAL\\Platforms\\OraclePlatform',
+   'postgresql'    => 'Doctrine\\DBAL\\Platforms\\PostgreSqlPlatform',
+   'sqlite'        => 'Doctrine\\DBAL\\Platforms\\SqlitePlatform',
+   'sqlserver2005' => 'Doctrine\\DBAL\\Platforms\\SQLServer2005Platform',
+   'sqlserver2008' => 'Doctrine\\DBAL\\Platforms\\SQLServer2008Platform',
+   'sqlserver'     => 'Doctrine\\DBAL\\Platforms\\SQLServerPlatform'
+);
+```
+You can write your own plaforms and register them with the factory in the extension/bootstrap.php file.
+
+The value passed to `outputEncoding` should be a supported value for 'mb_convert_encoding'.
+
+The value for `outFileFormat` determines the name of the output file.  
 
 ## Datasources
 
