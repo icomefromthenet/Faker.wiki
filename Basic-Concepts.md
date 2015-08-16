@@ -211,7 +211,16 @@ You can write your own plaforms and register them with the factory in the extens
 
 The value passed to `outputEncoding` should be a supported value for 'mb_convert_encoding'.
 
-The value for `outFileFormat` determines the name of the output file.  
+The value for `outFileFormat` determines the name of the output file, the following options are supported {prefix},{body},{suffix},{ext}. For example the fromat '{prefix}_{body}_{suffix}.{ext}' will render a name like '1_schemaname_tablename_mysql.sql'. This param is not used if your writing to a database.
+
+By default when a new table is reached the current file will be closed and a new one started setting `splitOnNewTable` to false will keep the writer running.
+
+To avoid oversised sql files this formtter will generate x number of statements changing `maxLines` will move this split to ealier to later. Though if `singleFileMode` is enabled this option is ignored.
+
+To generate the entire schema in a single file enable the `singleFileMode` option, this is used in PHPUnitFormatter. 
+
+### PHPUnitFormatter.
+ 
 
 ## Datasources
 
