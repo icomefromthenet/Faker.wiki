@@ -141,8 +141,32 @@ $oTableBuilder->defaultRandom($oRandomGenerator);
 ```
 
 ## Database connections
+Database connections are used to both write and query data from existing databases. 
+
+Adding a new connection can be done by adding a config into the database config file under config/default.php, each connection is an array for example a mysql connection.
+
+```php
+array (
+    'type' => 'pdo_mysql',
+    'schema' => 'myschema',
+    'user' => 'root',
+    'password' => 'rootpassword',
+    'host' => 'localhost',
+    'port' => 3306,
+    'socket' => false,
+    'path' => NULL,
+    'memory' => NULL,
+    'charset' => false,
+    'connectionName' => 'DEVD',
+  )
+```
+ 
+Each connection requires a unique name in the above the 'connectionName' is DEVD. This database connection can be referened in writers and datasources by that name. 
+
+To create the config file you can run the ```faker:config``` command.
 
 ## Writers (Formatters)
+
 
 ## Datasources
 
