@@ -225,11 +225,39 @@ Using the XMLEngine the above options can be specified like:
 <writer platform="mysql" format="sql" singleFileMode="true" maxLines="500" splitOnTable="false" outFileFormat="{prefix}_{body}_{suffix}.{ext}" outEncoding="utf-8" />
 ````
 
-Using the  FluentEngine A formatter can be created like:
+Using the  FluentEngine A SQLWriter can be created like:
 
+```php
+
+$schemaBuilder->addWriter()
+                    ->sqlWriter()
+                        ->maxLines(100)
+                        ->outputEncoding('utf8')
+                        ->outFileFormat('{prefix}_{body}_{suffix}.{ext}')
+                    ->end()
+              ->end()
+
+```
 ### PHPUnitFormatter.
- 
+This Writer will produce an xml file that is compatible with PHPUnit DbUnit extension. This writer by default produces a single file with an xml extension.
 
+Using FluentEngine:
+```php
+$schemaBuilder->addWriter()
+                    ->phpUnitWritter()
+                        ->outputEncoding('utf8')
+                        ->outFileFormat('{prefix}_{body}_{suffix}.{ext}')
+                    ->end()
+              ->end()
+
+```
+
+Using XMLEngine:
+```xml
+<schema>
+   <writer platform="mysql" format="phpunit" outFileFormat="{prefix}_{body}_{suffix}.{ext}" />
+</schema>
+```
 ## Datasources
 
 ## DataTypes
