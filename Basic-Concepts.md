@@ -251,7 +251,7 @@ Using XMLEngine:
 Using FluentEngine:
 ```php
 $schemaBuilder->addWriter()
-                    ->phpUnitWritter()
+                    ->phpUnitWriter()
                         ->outputEncoding('utf8')
                         ->outFileFormat('{prefix}_{body}_{suffix}.{ext}')
                     ->end()
@@ -259,6 +259,30 @@ $schemaBuilder->addWriter()
 
 ```
 ## Datasources
+Accessing Existing data is done through creating a datasource, faker provides both generic data source  and SQL sources. Using the Generic source allows you to embed values or load values externally.  
+
+> Datasources are currently only implemented using the FluientEngine. 
+
+###Generic Datasource
+To use the generic datasource interface you may use a closure or implement the interface in a extension class.
+
+**Method 1 Using A closure**
+
+```php
+$schemaBuilder->addDatasource()
+                    ->createPHPSource()
+                         ->setDataFromClosure(function(){
+                             return new \ArrayIterator(array('a','b','c'));
+                         })
+                         ->setDatasourceName('examplesourceA')
+                    ->end()
+                ->end();
+
+```
+The Closure must return an Iterator and each source must have a unique name.
+
+**Method 2 Using Custom Class **
+
 
 ## DataTypes
 
