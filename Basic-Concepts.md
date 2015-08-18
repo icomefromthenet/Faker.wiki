@@ -219,13 +219,13 @@ To avoid oversised sql files this formtter will generate x number of statements 
 
 To generate the entire schema in a single file enable the `singleFileMode` option, this is used in PHPUnitFormatter. 
 
-Using the XMLEngine the above options can be specified like:
+Using XMLEngine:
 
 ```xml
 <writer platform="mysql" format="sql" singleFileMode="true" maxLines="500" splitOnTable="false" outFileFormat="{prefix}_{body}_{suffix}.{ext}" outEncoding="utf-8" />
 ````
 
-Using the  FluentEngine A SQLWriter can be created like:
+Using FluentEngine:
 
 ```php
 
@@ -241,6 +241,13 @@ $schemaBuilder->addWriter()
 ### PHPUnitFormatter.
 This Writer will produce an xml file that is compatible with PHPUnit DbUnit extension. This writer by default produces a single file with an xml extension.
 
+Using XMLEngine:
+```xml
+<schema>
+   <writer platform="mysql" format="phpunit" outFileFormat="{prefix}_{body}_{suffix}.{ext}" />
+</schema>
+```
+
 Using FluentEngine:
 ```php
 $schemaBuilder->addWriter()
@@ -250,13 +257,6 @@ $schemaBuilder->addWriter()
                     ->end()
               ->end()
 
-```
-
-Using XMLEngine:
-```xml
-<schema>
-   <writer platform="mysql" format="phpunit" outFileFormat="{prefix}_{body}_{suffix}.{ext}" />
-</schema>
 ```
 ## Datasources
 
